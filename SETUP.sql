@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS public.bonus_claims (
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users ON DELETE CASCADE,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()),
+  email TEXT,
   full_name TEXT,
   total_assets NUMERIC DEFAULT 0,
   bonus_earned NUMERIC DEFAULT 0,
@@ -44,8 +45,8 @@ WITH CHECK (true);
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger AS $$
 BEGIN
-  INSERT INTO public.profiles (id, full_name, total_assets, bonus_earned, active_wallets, pending_claims)
-  VALUES (new.id, new.raw_user_meta_data->>'full_name', 0, 0, 0, 0);
+  INSERT INTO public.profiles (id, email, full_name, total_assets, bonus_earned, active_wallets, pending_claims)
+  VALUES (new.id, new.email, new.raw_user_meta_data->>'full_name', 0, 0, 0, 0);
   RETURN new;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
@@ -66,7 +67,7 @@ SET total_assets = 25000,
     bonus_earned = 7500, 
     active_wallets = 3, 
     pending_claims = 1 
-WHERE id IN (SELECT id FROM auth.users WHERE email = 'USER_EMAIL');
+WHERE email = 'USER_EMAIL';
 */
 
 -- TO SEE ALL USERS AND THEIR STATS:
