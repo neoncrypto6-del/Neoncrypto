@@ -27,11 +27,13 @@ Neon Crypto is a high-tech cryptocurrency platform that offers a 30% bonus on as
 
 ### 2. Environment Setup
 
-Create a `.env.local` file in the root directory and add your Supabase credentials:
+Create a `.env.local` file in the root directory and add your Supabase credentials. Use `.env.example` as a template:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+DATABASE_URL=your_database_url
 ```
 
 ### 3. Database Setup
