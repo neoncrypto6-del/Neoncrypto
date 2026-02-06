@@ -62,3 +62,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 ## Educational Purpose
 
 This project is created for educational purposes to demonstrate modern web design and integration with decentralized identity concepts.
+# Neoncrypto
